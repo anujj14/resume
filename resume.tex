@@ -1,0 +1,141 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[letterpaper, top=0.52in, bottom=0.52in, left=0.52in, right=0.52in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\definecolor{accent}{RGB}{32, 74, 112}
+\definecolor{muted}{RGB}{72, 78, 86}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\linespread{1.09}
+\urlstyle{same}
+\emergencystretch=2em
+\frenchspacing
+
+\newcommand{\resumeSection}[1]{%
+  \vspace{11pt}%
+  {\large\scshape\color{accent} #1}\par
+  \vspace{2.5pt}%
+  {\color{accent}\hrule height 0.6pt}%
+  \vspace{6pt}%
+}
+
+\newcommand{\resumeProjectHeading}[3]{%
+  \vspace{7pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & {\small\color{muted} #2} \\
+  \end{tabular*}\par
+  \vspace{1.5pt}%
+  {\small\itshape\color{muted} #3}\par
+  \vspace{1.5pt}%
+}
+
+\newcommand{\resumeSubheading}[4]{%
+  \vspace{2pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{\small\color{muted} #3} & \textit{\small\color{muted} #4} \\
+  \end{tabular*}\par
+}
+
+\newcommand{\resumeSkill}[2]{%
+  \hangindent=1.1em \hangafter=1
+  \textbf{#1:} #2\par
+  \vspace{3.5pt}%
+}
+
+\newenvironment{resumeItemList}{%
+  \begin{list}{\raisebox{0.1ex}{\textbullet}}{%
+    \setlength{\leftmargin}{1.2em}%
+    \setlength{\labelwidth}{0.7em}%
+    \setlength{\labelsep}{0.5em}%
+    \setlength{\itemsep}{4.5pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{4pt}%
+    \setlength{\partopsep}{0pt}%
+  }\normalsize
+}{%
+  \end{list}%
+}
+
+\begin{document}
+
+% HEADER
+\begin{center}
+  {\color{accent}\LARGE\bfseries Anuj Pokhriyal}\\[4pt]
+  {\small\itshape\color{muted} Seeking DevOps, Cloud \& SRE Internship}\\[4pt]
+  \small
+  Pune, India \ \textbar\ %
+  \href{mailto:anujpokhriyal@proton.me}{anujpokhriyal@proton.me} \ \textbar\ %
+  \href{https://github.com/anujj14}{github.com/anujj14} \ \textbar\ %
+  \href{https://linkedin.com/in/anuj-pokhriyal}{linkedin.com/in/anuj-pokhriyal}
+\end{center}
+\vspace{-4pt}
+
+% TECHNICAL SKILLS
+\resumeSection{Technical Skills}
+\resumeSkill{Containers \& Orchestration}{Kubernetes (k3s), Docker, Podman (rootless quadlets), Helm}
+\resumeSkill{GitOps, CI/CD \& DevSecOps}{ArgoCD, GitHub Actions, Renovate, OPA (conftest), Trivy, SealedSecrets, gitleaks}
+\resumeSkill{Cloud \& IaC}{AWS (VPC, ECS Fargate, ALB, RDS, IAM, Secrets Manager, S3, CloudWatch), Terraform, Nix Flakes}
+\resumeSkill{Observability, Networking \& Data}{Prometheus, Grafana, Alertmanager, Tailscale, PostgreSQL, Valkey, Restic}
+\resumeSkill{Systems \& Languages}{Linux (Arch Linux), systemd, Bash, Go, YAML, HCL, Git}
+\vspace{-2pt}
+
+% PROJECTS
+\resumeSection{Projects}
+
+% --- PROJECT 1: FLAGSHIP ---
+\resumeProjectHeading
+  {Production-Style Kubernetes GitOps Homelab}
+  {\href{https://github.com/anujj14/homelab}{github.com/anujj14/homelab}}
+  {k3s, Arch Linux, ArgoCD, Helm, CloudNativePG, Tailscale, Prometheus/Grafana, OPA, Restic, Podman}
+\begin{resumeItemList}
+  \item Architected a single-node \textbf{k3s} cluster on Arch Linux (repurposed laptop) managed via \textbf{ArgoCD App-of-Apps} and ordered sync waves, tuned with explicit memory limits, scrape intervals, and SSD wear controls.
+  \item Operated stateful and stateless Kubernetes workloads alongside host-level AdGuard Home DNS isolated in \textbf{rootless Podman systemd quadlets}.
+  \item Exposed services privately via the \textbf{Tailscale Kubernetes Operator} and MagicDNS with zero port forwarding, secured with \textbf{Kubernetes NetworkPolicies} and \textbf{SealedSecrets}.
+  \item Deployed PostgreSQL 18 via \textbf{CloudNativePG} and \textbf{kube-prometheus-stack} (Prometheus, Grafana, Alertmanager), with nightly systemd/Bash \textbf{Restic} + Rclone off-site backups to Google Drive and Telegram alerts.
+  \item Built a GitHub Actions CI pipeline enforcing \textbf{OPA (conftest)} policy checks, \texttt{gitleaks}, \texttt{kubeconform}, \texttt{yamllint}, and \texttt{shellcheck}, paired with \textbf{Renovate} for automated dependency PRs.
+\end{resumeItemList}
+
+% --- PROJECT 2: SECONDARY ---
+\resumeProjectHeading
+  {Modular 3-Tier AWS ECS Fargate Platform}
+  {\href{https://github.com/anujj14/terraform-aws-ecs-platform}{github.com/anujj14/terraform-aws-ecs-platform}}
+  {Terraform, AWS (VPC, ALB, ECS Fargate, RDS, IAM, S3, CloudWatch), Go, Distroless Docker, Trivy, Floci}
+\begin{resumeItemList}
+  \item Structured 4 reusable \textbf{Terraform} modules (\texttt{vpc}, \texttt{rds}, \texttt{iam}, \texttt{ecs}) for isolated \texttt{dev} (single-AZ) and \texttt{prod} (Multi-AZ) environments with separated S3 state keys and \textbf{native S3 state locking}.
+  \item Configured 3-tier VPC and IAM boundaries: public ALB, private-subnet ECS Fargate and RDS PostgreSQL 16 (no public IPs), chained \textbf{security groups} (\texttt{alb-sg -> ecs-sg -> rds-sg}), and separate Task Execution (single Secrets Manager ARN) and Task roles.
+  \item Built a single-binary \textbf{Go} burn-after-reading service using transactional \texttt{SELECT ... FOR UPDATE} + \texttt{DELETE}, packaged as a \textasciitilde15~MB non-root \textbf{distroless} image with \texttt{/health} DB probes, JSON logs (CloudWatch), and graceful \texttt{SIGTERM} shutdown.
+  \item Validated the ALB \texttt{->} ECS \texttt{->} RDS path locally via \textbf{Floci}, automated Terraform validation, Docker builds, and \textbf{Trivy} IaC scans in GitHub Actions, and documented AWS migration deltas (ACM TLS, NAT/VPC Endpoints, ECR).
+\end{resumeItemList}
+
+% --- PROJECT 3: SUPPORTING ---
+\resumeProjectHeading
+  {Declarative System Configuration (nix-darwin)}
+  {\href{https://github.com/anujj14/nix-darwin}{github.com/anujj14/nix-darwin}}
+  {Nix Flakes, nix-darwin, home-manager, nix-homebrew}
+\begin{resumeItemList}
+  \item Engineered a declarative macOS setup with \textbf{Nix Flakes}, \texttt{nix-darwin}, \texttt{home-manager}, and \texttt{nix-homebrew} to reproduce OS defaults, packages, and developer toolchains from pinned lockfiles.
+  \item Managed system state as versioned generations with atomic rollbacks via \texttt{darwin-rebuild switch}.
+\end{resumeItemList}
+
+% EDUCATION
+\resumeSection{Education}
+\resumeSubheading
+  {MIT World Peace University (MIT-WPU)}{Pune, India}
+  {B.Tech in Robotics and Automation (Mechanical)}{2023 -- Expected May 2027}
+% CGPA: X.XX/10  % 
+
+\end{document}
