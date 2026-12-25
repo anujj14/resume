@@ -11,9 +11,15 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{iftex}
 
-\input{glyphtounicode}
-\pdfgentounicode=1
+% ATS text extraction under pdfTeX; 
+\ifpdftex
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\hypersetup{pdftitle={Anuj Pokhriyal - Resume}, pdfauthor={Anuj Pokhriyal}}
 
 % Color palette
 \definecolor{accent}{HTML}{2B547E}
@@ -42,7 +48,7 @@
 \newenvironment{resumeBullets}{%
   \begin{list}{{\color{accent}\scriptsize\raisebox{0.25ex}{$\bullet$}}}{%
     \setlength{\leftmargin}{1.2em}%
-    \setlength{\itemsep}{4pt}%
+    \setlength{\itemsep}{3pt}%
     \setlength{\parsep}{0pt}%
     \setlength{\topsep}{3.5pt}%
     \setlength{\partopsep}{0pt}%
@@ -70,7 +76,6 @@
     {\small\textit{\color{muted}#3}} & {\small\textit{\color{muted}#4}} \\
   \end{tabular*}\par
 }
-
 %-------------------------------------------
 \begin{document}
 
@@ -89,39 +94,41 @@
 
 %----------SUMMARY----------
 {\small\color{muted}
-Final-year Robotics \& Automation student focusing on Linux infrastructure, Kubernetes GitOps, and Terraform on AWS. Moved toward cloud and systems engineering after enjoying the OS, networking, and automation side of robotics.\par}
+Final-year Robotics \& Automation student focused on Linux infrastructure, Kubernetes GitOps, and Terraform on AWS. Drawn to systems work through the OS and networking side of robotics. Available immediately, remote or Pune.\par}
 
 %----------TECHNICAL SKILLS----------
 \resumeSection{Technical Skills}
 {\small
 \textbf{Containers \& Orchestration:} Kubernetes (k3s), Docker, Podman (rootless quadlets), Helm \\[3.5pt]
-\textbf{GitOps, CI/CD \& Security:} ArgoCD, GitHub Actions (OIDC), OPA (conftest), Trivy, Sealed Secrets \\[3.5pt]
-\textbf{Cloud \& IaC:} AWS (VPC, ECS Fargate, ALB, RDS, ECR, IAM, Secrets Manager, S3, CloudWatch), Terraform, Nix Flakes \\[3.5pt]
+\textbf{GitOps, CI/CD \& Security:} ArgoCD, GitHub Actions (OIDC), OPA (conftest), gitleaks, Trivy, Sealed Secrets \\[3.5pt]
+\textbf{Cloud \& Infrastructure as Code:} Terraform, AWS (VPC, ECS Fargate, ALB, RDS, ECR, IAM, S3, CloudWatch) \\[3.5pt]
 \textbf{Observability, Networking \& Data:} Prometheus, Grafana, Alertmanager, Tailscale, PostgreSQL, Restic \\[3.5pt]
-\textbf{Systems \& Languages:} Linux (Arch Linux), systemd, Bash, YAML, HCL, Git
+\textbf{Systems \& Languages:} Linux (Arch Linux), systemd, Nix Flakes, Bash, YAML, HCL, Git
 \par}
 
 %----------PROJECTS----------
 \resumeSection{Projects}
 
 \resumeProjectHeading
+  {AWS ECS Fargate Platform (Terraform)}
+  {\href{https://github.com/anujj14/terraform-aws-ecs-platform}{github.com/anujj14/terraform-aws-ecs-platform}}
+  {Terraform, AWS (VPC, ALB, ECS Fargate, RDS, ECR, IAM), Distroless Docker, Trivy, GitHub Actions OIDC}
+\begin{resumeBullets}
+  \item Wrote 4 \textbf{Terraform} modules (\texttt{vpc}, \texttt{rds}, \texttt{iam}, \texttt{ecs}) shared across separate \texttt{dev} and \texttt{prod} environments with S3 native state locking, a VPC with public ALB/NAT and private subnets for ECS Fargate and RDS PostgreSQL 16 (chained security groups), and split Task Execution (scoped to one Secrets Manager ARN) and zero-permission Task IAM roles.
+  \item Deployed the 40-resource \texttt{dev} stack live in \texttt{ap-south-1} running a $\sim$15\,MB non-root distroless Go container from ECR, debugged a failing \texttt{/health} check (RDS enforces TLS; fixed with \texttt{sslmode=require}), verified JSON logs in CloudWatch, and removed the stack with \texttt{terraform destroy} to avoid idle charges.
+  \item Set up GitHub Actions CI with keyless AWS IAM \textbf{OIDC} authentication (job-scoped \texttt{id-token: write}, no static keys) alongside Terraform \texttt{fmt}/\texttt{validate}, Docker builds, and blocking Trivy IaC scans on every push.
+\end{resumeBullets}
+
+\resumeProjectHeading
   {Kubernetes GitOps Homelab}
   {\href{https://github.com/anujj14/homelab}{github.com/anujj14/homelab}}
   {k3s, Arch Linux, ArgoCD, Helm, CloudNativePG, Tailscale, Prometheus/Grafana/Alertmanager, OPA, Restic, Podman}
 \begin{resumeBullets}
-  \item Set up a single-node \textbf{k3s} cluster on \textbf{Arch Linux} managed with \textbf{ArgoCD} App-of-Apps and sync waves (tuned for laptop RAM and SSD limits), with \textbf{GitHub Actions} CI (\textbf{OPA/conftest}, \textbf{kubeconform} YAML checks, \textbf{shellcheck}) catching bad manifests before merge.
-  \item Kept all services private using the \textbf{Tailscale Kubernetes Operator}, \textbf{NetworkPolicies}, \textbf{Sealed Secrets}, and host AdGuard Home DNS in rootless \textbf{Podman} quadlets, with no public port forwarding and no plaintext secrets in Git.
-  \item Ran \textbf{PostgreSQL 18} via CloudNativePG and the \textbf{kube-prometheus-stack} Helm chart (Prometheus, Grafana, Alertmanager with Telegram alerts), backed by nightly systemd/Bash \textbf{Restic} + Rclone off-site backups.
-\end{resumeBullets}
-
-\resumeProjectHeading
-  {3-Tier AWS ECS Fargate Infrastructure}
-  {\href{https://github.com/anujj14/terraform-aws-ecs-platform}{github.com/anujj14/terraform-aws-ecs-platform}}
-  {Terraform, AWS (VPC, ALB, ECS Fargate, RDS, ECR, IAM), Distroless Docker, Trivy, GitHub Actions OIDC}
-\begin{resumeBullets}
-  \item Wrote 4 reusable \textbf{Terraform} modules (\texttt{vpc}, \texttt{rds}, \texttt{iam}, \texttt{ecs}) for separate \texttt{dev} and \texttt{prod} environments with \textbf{S3} native state locking, a 3-tier \textbf{VPC} (public ALB + NAT Gateway, private \textbf{ECS Fargate} and \textbf{RDS PostgreSQL 16}, chained security groups), and split Task Execution (scoped Secrets Manager ARN) and Task \textbf{IAM} roles.
-  \item Deployed and tested the 40-resource \texttt{dev} stack live in AWS \texttt{ap-south-1} running a $\sim$15\,MB non-root distroless Go container from \textbf{ECR} with \texttt{/health} DB checks, required RDS TLS (\texttt{sslmode=require}), \textbf{CloudWatch} JSON logs, and graceful \texttt{SIGTERM} shutdown, then ran \texttt{terraform destroy} to avoid idle AWS charges.
-  \item Configured \textbf{GitHub Actions} CI with keyless AWS IAM \textbf{OIDC} authentication (job-scoped \texttt{id-token: write}, no static keys) alongside Terraform checks, \textbf{Docker} builds, and blocking \textbf{Trivy} IaC scans on every push.
+  \item Run a single-node \textbf{k3s} cluster on an Arch Linux laptop, declared fully in Git and deployed with ArgoCD App-of-Apps and sync waves, hosting Immich (PostgreSQL 18 via CloudNativePG), Vaultwarden, OpenCloud, and other self-hosted services.
+  \item Wrote \textbf{OPA}/conftest policies enforcing manifest baselines in CI (non-root pods, dropped capabilities, seccomp, resource limits, probes, pinned image tags), alongside gitleaks secret scanning, kubeconform, and shellcheck.
+  \item Kept the cluster reachable only over Tailscale (no public port forwarding), restricted Postgres and Vaultwarden with NetworkPolicies, ran host AdGuard Home DNS in a rootless Podman quadlet, and committed app secrets only as \textbf{Sealed Secrets}.
+  \item Tuned kube-prometheus-stack to laptop limits (512\,MiB Prometheus limit, 2-day retention) with custom crash-loop, memory, and disk alerts to Telegram.
+  \item Scripted nightly Restic backups (systemd timer + Bash) of integrity-checked SQLite dumps, Immich's Postgres dumps, and the Sealed Secrets key, synced off-site with Rclone, with Telegram alerts on failure.
 \end{resumeBullets}
 
 \resumeProjectHeading
@@ -129,14 +136,13 @@ Final-year Robotics \& Automation student focusing on Linux infrastructure, Kube
   {\href{https://github.com/anujj14/nix-darwin}{github.com/anujj14/nix-darwin}}
   {Nix Flakes, nix-darwin, home-manager, nix-homebrew}
 \begin{resumeBullets}
-  \item Managed macOS system defaults, CLI tools, and GUI apps in one \textbf{Git} repo using \textbf{Nix Flakes}, \texttt{nix-darwin}, \texttt{home-manager}, and \texttt{nix-homebrew}.
-  \item Pinned package revisions in \texttt{flake.lock} and applied updates via \texttt{darwin-rebuild switch}, keeping the setup consistent and easy to roll back if an update breaks.
+  \item Manage macOS system defaults, CLI tools, and GUI apps in one Git repo with \textbf{Nix Flakes}, nix-darwin, home-manager, and nix-homebrew; packages are pinned in \texttt{flake.lock} and updates roll forward or back with \texttt{darwin-rebuild switch}.
 \end{resumeBullets}
 
 %----------EDUCATION----------
 \resumeSection{Education}
 \resumeSubheading
   {MIT World Peace University (MIT-WPU)}{Pune, India}
-  {B.Tech in Robotics and Automation (Mechanical)}{2023 -- Expected May 2027}
+  {B.Tech in Robotics and Automation}{2023 -- Expected May 2027}
 
 \end{document}
